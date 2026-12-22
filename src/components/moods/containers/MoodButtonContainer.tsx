@@ -7,7 +7,7 @@ import MoodButtons from '../MoodButtons';
 import { createMood } from '../../../api/moodsAPI';
 import { MOOD_QUERY_KEY } from '../../../api/constants/moodQueryKey';
 
-const MoodButtonContainer = ({ userId }: { userId: string }) => {
+const MoodButtonContainer = () => {
   const queryClient = useQueryClient();
 
   // Add new Mood
@@ -19,11 +19,8 @@ const MoodButtonContainer = ({ userId }: { userId: string }) => {
     },
   });
   const onMoodSelection = (rating: number) => {
-    mutation.mutate({
-      userId,
-      rating,
-      createdAt: new Date().toISOString()
-    })
+    // The API sets the user from the login token and the time on the server.
+    mutation.mutate({ rating })
   };
 
   return <MoodButtons onMoodSelection={onMoodSelection} />

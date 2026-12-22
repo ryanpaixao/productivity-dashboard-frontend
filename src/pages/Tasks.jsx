@@ -12,7 +12,7 @@ import CommonInput from '../components/common/CommonInput';
 import ITEM_TYPES from '../constants/ITEM_TYPES';
 const TASK_QUERY_KEY = 'tasks';
 
-const TaskInputContainer = ({ userId }) => {
+const TaskInputContainer = () => {
   const queryClient = useQueryClient();
 
   // Add task mutation
@@ -29,7 +29,6 @@ const TaskInputContainer = ({ userId }) => {
   const setNewTask = ({ title, resetTitle }) => {
     mutation.mutate({
       taskPayload: {
-        userId, // TODO: auto inject userId
         title,
         completed: false,
       },
@@ -103,7 +102,6 @@ const TasksPage = () => {
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
-  const userId = tasks.data?.[0]?.userId || '6820e188c8970fadd5b3d4ce'; // TODO: update userId fetch. rm default Id
 
   return (
     <Flex
@@ -116,7 +114,7 @@ const TasksPage = () => {
       <Box>
         <Text fontSize={'xl'}>Task List</Text>
       </Box>
-      <TaskInputContainer userId={userId} />
+      <TaskInputContainer />
       <TasksListContainer tasks={tasks.data} />
     </Flex>
   );

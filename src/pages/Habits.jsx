@@ -12,7 +12,7 @@ import CommonInput from '../components/common/CommonInput';
 import ITEM_TYPES from '../constants/ITEM_TYPES';
 const HABIT_QUERY_KEY = 'habits';
 
-const HabitInputContainer = ({ userId }) => {
+const HabitInputContainer = () => {
   const queryClient = useQueryClient();
 
   // Add habit mutation
@@ -29,7 +29,6 @@ const HabitInputContainer = ({ userId }) => {
   const setNewHabit = ({ title, resetTitle }) => {
     mutation.mutate({
       habitPayload: {
-        userId, // TODO: auto inject userId
         title,
         completed: false,
       },
@@ -103,7 +102,6 @@ const HabitsPage = () => {
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message}</div>;
-  const userId = habits.data?.[0]?.userId || '6820e188c8970fadd5b3d4ce'; // TODO: update userId fetch. rm default Id
 
   return (
     <Flex
@@ -116,7 +114,7 @@ const HabitsPage = () => {
       <Box>
         <Text fontSize={'xl'}>Habit List</Text>
       </Box>
-      <HabitInputContainer userId={userId} />
+      <HabitInputContainer />
       <HabitsListContainer habits={habits.data} />
     </Flex>
   );
