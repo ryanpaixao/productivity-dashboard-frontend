@@ -9,11 +9,13 @@ import Trends from './Trends';
 
 // Components
 import { ThemeToggle } from '../components/ThemeToggle';
+import { useAuth } from '../auth/AuthContext';
 
 // Constants
 import PAGES from '../constants/PAGES';
 
 const NavigationTab = () => {
+  const { logout } = useAuth();
   const savedTab = localStorage.getItem('activeTab');
   const [activeTab, setActiveTab] = useState(savedTab || PAGES.TASKS);
 
@@ -48,8 +50,9 @@ const NavigationTab = () => {
               <Button isActive={activeTab === PAGES.TRENDS} colorScheme="teal" onClick={() => setActiveTab(PAGES.TRENDS)}>Trends</Button>
             </Box>
           </Flex>
-          <Flex>
+          <Flex alignItems="center" gap={2} pr={4}>
             <ThemeToggle />
+            <Button variant="outline" size="sm" onClick={logout}>Sign out</Button>
           </Flex>
         </Flex>
         <Divider />

@@ -1,8 +1,12 @@
 import { Divider, Flex, Heading, Text } from '@chakra-ui/react';
 
 import PageContainerWNavigation from './pages/PageContainerWNavigation';
+import AuthPage from './pages/AuthPage';
+import { useAuth } from './auth/AuthContext';
 
 export default function App() {
+  const { isLoggedIn } = useAuth();
+
   return (
     <>
       <Flex w="100vw" flexDirection="column" alignContent={"stretch"}>
@@ -13,7 +17,7 @@ export default function App() {
           </header>
         </Flex>
         <Divider />
-        <PageContainerWNavigation />
+        {isLoggedIn ? <PageContainerWNavigation /> : <AuthPage />}
       </Flex>
     </>
   )
