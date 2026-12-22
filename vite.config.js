@@ -8,4 +8,8 @@ export default defineConfig({
     host: true, // or host: "0.0.0.0"
     port: 5173, // or any other port
   },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.js',
+  },
 })
