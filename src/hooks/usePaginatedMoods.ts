@@ -4,10 +4,11 @@ import { useQuery } from '@tanstack/react-query';
 import { getPaginatedMoods } from '../api/moodsAPI';
 import { MOOD_QUERY_KEY } from '../api/constants/moodQueryKey';
 
-const usePaginatedMoods = (userId, page, limit = 15) => {
+// The API returns only the signed-in user's moods.
+const usePaginatedMoods = (page: number, limit = 15) => {
   return useQuery({
-    queryKey: [MOOD_QUERY_KEY, userId, page, limit],
-    queryFn: () => getPaginatedMoods(userId, page, limit),
+    queryKey: [MOOD_QUERY_KEY, page, limit],
+    queryFn: () => getPaginatedMoods(page, limit),
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 };
